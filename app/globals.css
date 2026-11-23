@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------
+   Theme parameters — change these, not the derived values below.
+   --------------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* fontSize: +13% */
+  --font-scale: 1.13;
+
+  /* letter spacing: +140% over a 0.01em editorial base => 0.024em */
+  --tracking-base: 0.01em;
+  --tracking-scale: 2.4;
+  --tracking: calc(var(--tracking-base) * var(--tracking-scale));
+}
+
+/* ---------------------------------------------------------------
+   Palette
+   --------------------------------------------------------------- */
+@theme {
+  --color-brand: #26547c;
+  --color-accent: #ef476f;
+  --color-highlight: #ffd166;
+
+  /* Type scale, every step +13% */
+  --text-xs: calc(0.75rem * var(--font-scale));
+  --text-sm: calc(0.875rem * var(--font-scale));
+  --text-base: calc(1rem * var(--font-scale));
+  --text-lg: calc(1.125rem * var(--font-scale));
+  --text-xl: calc(1.25rem * var(--font-scale));
+  --text-2xl: calc(1.5rem * var(--font-scale));
+  --text-3xl: calc(1.875rem * var(--font-scale));
+  --text-4xl: calc(2.25rem * var(--font-scale));
+  --text-5xl: calc(3rem * var(--font-scale));
+  --text-6xl: calc(3.75rem * var(--font-scale));
+  --text-7xl: calc(4.5rem * var(--font-scale));
+  --text-8xl: calc(6rem * var(--font-scale));
+  --text-9xl: calc(8rem * var(--font-scale));
+}
+
+/* ---------------------------------------------------------------
+   Surfaces — neutrals tinted toward the brand blue
+   --------------------------------------------------------------- */
+:root {
+  --background: #fffdf8;
+  --foreground: #16293a;
+  --muted: #5d7489;
+  --rule: #e4e0d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #101c27;
+    --foreground: #eef2f5;
+    --muted: #93a6b6;
+    --rule: #26384a;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ---------------------------------------------------------------
+   Base styles
+   --------------------------------------------------------------- */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: calc(1rem * var(--font-scale));
+  letter-spacing: var(--tracking);
+}
+
+a {
+  color: var(--color-brand);
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  a {
+    color: var(--color-highlight);
+  }
+}
+
+::selection {
+  background: var(--color-highlight);
+  color: #16293a;
 }
