@@ -9,6 +9,11 @@ export const frontmatterSchema = z.object({
   summary: z.string(),
   tags: z.array(z.string()).default([]),
   draft: z.boolean().default(false),
+  /**
+   * "drawing" marks a piece whose argument is the diagram. The index gives those
+   * a preview instead of a title row, so they are findable by eye.
+   */
+  kind: z.enum(["article", "drawing"]).default("article"),
 });
 
 export type Frontmatter = z.infer<typeof frontmatterSchema>;
@@ -41,4 +46,10 @@ export async function getAllPosts(): Promise<Post[]> {
   return posts
     .filter((p) => !p.draft)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+export async function getRecentPosts(limit = 3): Promise<Post[]> {
+  "use cache";
+  cacheLife("max");
+  return (await getAllPosts()).slice(0, limit);
 }

@@ -1,0 +1,36 @@
+export const frontmatter = {
+  title: "Designing idempotent consumers",
+  date: "2026-11-14",
+  summary:
+    "Every queue will deliver a message twice eventually. Here is how to stop caring.",
+  tags: ["architecture", "messaging"],
+  kind: "article",
+};
+
+At-least-once delivery is not a flaw in your broker. It is the only guarantee a
+broker can give you cheaply, and the price is that your handler has to be able
+to run twice.
+
+## The usual non-solution
+
+The first instinct is a distributed lock around the handler. It works, until the
+lock service is the thing that is down, and now a transient outage in a
+component nobody drew on the diagram takes your consumers with it.
+
+<Callout>
+  A lock makes duplicate processing impossible. Idempotency makes it harmless.
+  Prefer harmless.
+</Callout>
+
+## What to do instead
+
+Give every message a stable key, write that key in the same transaction as the
+effect, and let the unique constraint do the work.
+
+```sql
+insert into processed (message_id) values ($1)
+on conflict do nothing
+returning message_id;
+```
+
+If the insert returns nothing, you have already done this one. Return early.

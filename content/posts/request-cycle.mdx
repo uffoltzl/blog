@@ -1,0 +1,21 @@
+export const frontmatter = {
+  title: "The request cycle, drawn once",
+  date: "2026-10-05",
+  summary:
+    "One page that shows where a write actually goes, and which arrow is allowed to fail.",
+  tags: ["architecture", "drawing"],
+  kind: "drawing",
+};
+
+This is the drawing I put on the wall at the start of a project and leave there.
+It has five boxes, and the useful part is not the boxes.
+
+## Read the arrows, not the nodes
+
+Each arrow carries a promise. `http` is synchronous and may fail in the user's
+face. `publish` must not fail silently. `consume exactly once` is a lie unless
+somebody implemented it — see
+[Designing idempotent consumers](/blog/idempotent-consumers).
+
+The dashed `read` is the only arrow that may be stale, and saying so on the
+drawing ends about half the arguments before they start.
