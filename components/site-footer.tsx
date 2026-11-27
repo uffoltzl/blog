@@ -7,8 +7,8 @@ export function SiteFooter() {
         <p className="text-sm text-muted">{profile.location}</p>
         <div className="flex flex-col gap-4">
           <p className="max-w-[48ch] text-sm text-muted">
-            Working on something with a hard consistency problem in it? Write to
-            me — I answer every message that describes an actual system.
+            Want to exchange on a tech topic or seen an error in my work? Write
+            to me — I would be happy to help!
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
             {profile.links.map(({ label, href }) => (

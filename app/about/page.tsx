@@ -17,18 +17,19 @@ export default function AboutPage() {
         </p>
       </PageIntro>
 
-      {/* TODO(lucie): the three bands below are the structure. Replace the prose. */}
       <Band title="What I work on">
         <div className="max-w-[62ch] space-y-4 leading-relaxed text-foreground/85">
           <p>
-            Distributed back ends, mostly: message flows, consistency
-            boundaries, and the seams between services that were split before
-            anyone knew where the seams were.
+            Web and mobile products, end to end: the data model, the API that
+            exposes it, and the screen it lands on. I like owning the whole
+            path, because that is where the problems are — not inside a layer,
+            but in the handoff between two.
           </p>
           <p>
-            The work I enjoy most is the unglamorous kind — making a system
-            recover by itself, making a migration reversible, making an on-call
-            rotation boring.
+            A lot of the work is translation. The shape the database wants, the
+            shape the network wants and the shape the interface wants are rarely
+            the same shape, and deciding where to absorb the difference is most
+            of the design.
           </p>
         </div>
       </Band>
@@ -37,8 +38,14 @@ export default function AboutPage() {
         <div className="max-w-[62ch] space-y-4 leading-relaxed text-foreground/85">
           <p>
             I draw the system before I write it. A diagram you can point at
-            during a disagreement settles that disagreement faster than a design
-            document nobody finishes reading, and it is cheap to throw away.
+            during a disagreement settles that disagreement faster than a
+            document nobody finishes reading, and it costs nothing to throw
+            away.
+          </p>
+          <p>
+            Drawing it end to end also keeps me honest. It is hard to hand-wave
+            a boundary when you have to put an arrow through it and give the
+            arrow a name.
           </p>
           <p>
             I write up the ones that turned out to be right, and some of the
