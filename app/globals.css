@@ -77,7 +77,14 @@
 /* ---------------------------------------------------------------
    Base styles
    --------------------------------------------------------------- */
+/* No elastic overscroll: scrolling past the top or bottom should do nothing
+   rather than drag the page and snap back. */
+html {
+  overscroll-behavior-y: none;
+}
+
 body {
+  overscroll-behavior-y: none;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
