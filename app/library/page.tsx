@@ -21,8 +21,8 @@ export default function LibraryPage() {
         title="Library"
       >
         <p>
-          Things I keep coming back to. Each one has a note saying what it
-          changed for me — a list of links without that is just a bookmark bar.
+          Things I keep coming back to. Each one has a description that should
+          convince you!
         </p>
       </PageIntro>
 

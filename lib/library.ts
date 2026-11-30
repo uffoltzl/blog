@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { library } from "@/content/library";
 
-export const libraryKinds = ["article", "book", "video", "paper"] as const;
+export const libraryKinds = ["article", "book", "video", "paper", "newsletter"] as const;
 
 export const libraryItemSchema = z.object({
   title: z.string(),
@@ -24,6 +24,7 @@ export const libraryKindLabel: Record<LibraryKind, string> = {
   book: "book",
   video: "video",
   paper: "paper",
+  newsletter: "newsletter"
 };
 
 export function getLibrary(): LibraryItem[] {
